@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://4wk75eeprxcy"]
+
+[ext_resource type="Script" uid="uid://br3aaehhpjqd6" path="res://mession_4.gd" id="1_7dusk"]
+[ext_resource type="PackedScene" uid="uid://d4lmiojk20qkd" path="res://scene/minigame/enviroment/mini_game.tscn" id="2_38upu"]
+[ext_resource type="PackedScene" uid="uid://b3lufnog522ug" path="res://scene/minigame/enemy/white_box_enemy.tscn" id="3_eo11v"]
+[ext_resource type="PackedScene" uid="uid://j7ny10u8smvo" path="res://scene/minigame/enemy/circel_enemy_2.tscn" id="4_32mid"]
+[ext_resource type="PackedScene" uid="uid://bkwtrbik4mhfn" path="res://scene/minigame/items/laser.tscn" id="5_k4tpt"]
+[ext_resource type="PackedScene" uid="uid://cov87fl3g54gd" path="res://scene/minigame/items/door.tscn" id="6_iheue"]
+[ext_resource type="PackedScene" uid="uid://b5xplo4mx1dk3" path="res://scene/minigame/items/plate.tscn" id="7_rg8lc"]
+[ext_resource type="PackedScene" uid="uid://cng71gadm0nro" path="res://scene/minigame/items/key.tscn" id="8_u47d2"]
+[ext_resource type="PackedScene" uid="uid://3067u4r231ci" path="res://scene/minigame/charecter/mini_game_charecter.tscn" id="9_7663x"]
+
+[node name="mession_4" type="Node3D" unique_id=1036038181]
+script = ExtResource("1_7dusk")
+
+[node name="Node3D" parent="." unique_id=942956856 node_paths=PackedStringArray("target_camera") instance=ExtResource("2_38upu")]
+target_camera = NodePath("../CharacterBody3D")
+
+[node name="white_box_enemy" parent="." unique_id=1707143391 instance=ExtResource("3_eo11v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4559432, 0.875, 8.116574)
+
+[node name="white_box_enemy2" parent="." unique_id=791732229 instance=ExtResource("3_eo11v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0485165, 0.875, 8.181844)
+
+[node name="white_box_enemy3" parent="." unique_id=1883341804 instance=ExtResource("3_eo11v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.285692, 0.875, 7.34524)
+
+[node name="white_box_enemy4" parent="." unique_id=441418803 instance=ExtResource("3_eo11v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1037173, 0.875, 8.40592)
+
+[node name="circel_enemy2" parent="." unique_id=967147582 node_paths=PackedStringArray("player") instance=ExtResource("4_32mid")]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 8.331752, 0.875, 8.4413395)
+player = NodePath(".")
+
+[node name="laser" parent="circel_enemy2" unique_id=1645319815 instance=ExtResource("5_k4tpt")]
+rotation_speed = 20.0
+
+[node name="laser2" parent="circel_enemy2" unique_id=431002031 instance=ExtResource("5_k4tpt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+rotation_speed = 20.0
+
+[node name="laser4" parent="circel_enemy2" unique_id=1225010370 instance=ExtResource("5_k4tpt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+rotation_speed = 20.0
+
+[node name="Node3D2" type="Node3D" parent="." unique_id=839534414]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.93349, 0, 0)
+
+[node name="white_box_enemy5" parent="Node3D2" unique_id=1284333717 instance=ExtResource("3_eo11v")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.285692, 0.875, -1.627748)
+
+[node name="white_box_enemy6" parent="Node3D2" unique_id=212287459 instance=ExtResource("3_eo11v")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.1037173, 0.875, -0.5670681)
+
+[node name="circel_enemy3" parent="Node3D2" unique_id=834238799 node_paths=PackedStringArray("player") instance=ExtResource("4_32mid")]
+transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, 8.3090725, 0.875, -0.601738)
+player = NodePath(".")
+
+[node name="laser" parent="Node3D2/circel_enemy3" unique_id=413398302 instance=ExtResource("5_k4tpt")]
+rotation_speed = 20.0
+
+[node name="laser3" parent="Node3D2/circel_enemy3" unique_id=658307354 instance=ExtResource("5_k4tpt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+rotation_speed = 20.0
+
+[node name="laser4" parent="Node3D2/circel_enemy3" unique_id=979112400 instance=ExtResource("5_k4tpt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+rotation_speed = 20.0
+
+[node name="Node3D3" type="Node3D" parent="." unique_id=1417367527]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.13585186, 0, -8.815938)
+
+[node name="white_box_enemy5" parent="Node3D3" unique_id=1357751640 instance=ExtResource("3_eo11v")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.285692, 0.875, -1.627748)
+
+[node name="white_box_enemy6" parent="Node3D3" unique_id=757647589 instance=ExtResource("3_eo11v")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.1037173, 0.875, -0.5670681)
+
+[node name="circel_enemy3" parent="Node3D3" unique_id=1964769367 node_paths=PackedStringArray("player") instance=ExtResource("4_32mid")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.325827, 0.875, -0.37393093)
+player = NodePath(".")
+
+[node name="laser2" parent="Node3D3/circel_enemy3" unique_id=1429268423 instance=ExtResource("5_k4tpt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+rotation_speed = 20.0
+
+[node name="laser4" parent="Node3D3/circel_enemy3" unique_id=1809437086 instance=ExtResource("5_k4tpt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+rotation_speed = 20.0
+
+[node name="Node3D4" type="Node3D" parent="." unique_id=1282458935]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.973616, 0, 0.24579477)
+
+[node name="white_box_enemy5" parent="Node3D4" unique_id=2008816274 instance=ExtResource("3_eo11v")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.285692, 0.875, -1.627748)
+
+[node name="white_box_enemy6" parent="Node3D4" unique_id=1939551401 instance=ExtResource("3_eo11v")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.1037173, 0.875, -0.5670681)
+
+[node name="circel_enemy3" parent="Node3D4" unique_id=603638751 node_paths=PackedStringArray("player") instance=ExtResource("4_32mid")]
+transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 8.195544, 0.875, -0.5935621)
+player = NodePath(".")
+
+[node name="laser" parent="Node3D4/circel_enemy3" unique_id=792264821 instance=ExtResource("5_k4tpt")]
+rotation_speed = 20.0
+
+[node name="laser3" parent="Node3D4/circel_enemy3" unique_id=417654311 instance=ExtResource("5_k4tpt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+rotation_speed = 20.0
+
+[node name="door" parent="." unique_id=1917312117 instance=ExtResource("6_iheue")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.3758052, 1.375, 7.646837)
+
+[node name="plate" parent="." unique_id=2114392118 node_paths=PackedStringArray("target_thing") instance=ExtResource("7_rg8lc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26353788, 0.388448, -7.4657764)
+target_thing = NodePath("../door")
+function_name = &"open_door"
+function_name2 = &"none"
+
+[node name="key" parent="." unique_id=1376946695 instance=ExtResource("8_u47d2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19925943, 0.42500025, 8.649764)
+
+[node name="CharacterBody3D" parent="." unique_id=2070250472 instance=ExtResource("9_7663x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15052924, 0.9953991, 5.3905425)

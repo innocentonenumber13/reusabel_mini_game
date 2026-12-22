@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://beigkvxjy4c2h"]
+
+[ext_resource type="Script" uid="uid://36uchwnt3ev2" path="res://scripts/mini_game/messions/mession_2.gd" id="1_qvkbo"]
+[ext_resource type="PackedScene" uid="uid://d4lmiojk20qkd" path="res://scene/minigame/enviroment/mini_game.tscn" id="2_0pa7h"]
+[ext_resource type="PackedScene" uid="uid://3067u4r231ci" path="res://scene/minigame/charecter/mini_game_charecter.tscn" id="3_o5448"]
+[ext_resource type="PackedScene" uid="uid://j7ny10u8smvo" path="res://scene/minigame/enemy/circel_enemy_2.tscn" id="4_0yv63"]
+[ext_resource type="PackedScene" uid="uid://d2q0vl0f33b70" path="res://scene/minigame/enemy/black_box_enemy.tscn" id="5_t8p4v"]
+[ext_resource type="PackedScene" uid="uid://cng71gadm0nro" path="res://scene/minigame/items/key.tscn" id="6_2j4fs"]
+
+[node name="mession 2" type="Node3D" unique_id=712879207]
+script = ExtResource("1_qvkbo")
+
+[node name="Node3D" parent="." unique_id=942956856 node_paths=PackedStringArray("target_camera") instance=ExtResource("2_0pa7h")]
+target_camera = NodePath("../CharacterBody3D")
+
+[node name="CharacterBody3D" parent="." unique_id=2070250472 instance=ExtResource("3_o5448")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4037676, 1.0811563, 0.33906507)
+
+[node name="circel_enemy2" parent="." unique_id=967147582 node_paths=PackedStringArray("player") instance=ExtResource("4_0yv63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.720541, 0.8750005, 0.21029139)
+player = NodePath("../CharacterBody3D")
+
+[node name="circel_enemy3" parent="." unique_id=920813125 node_paths=PackedStringArray("player") instance=ExtResource("4_0yv63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.285253, 0.875, -1.6178982)
+player = NodePath("../CharacterBody3D")
+
+[node name="circel_enemy4" parent="." unique_id=6089117 node_paths=PackedStringArray("player") instance=ExtResource("4_0yv63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.067904, 0.875, 2.2204099)
+player = NodePath("../CharacterBody3D")
+
+[node name="black_box_enemy" parent="." unique_id=1290170305 instance=ExtResource("5_t8p4v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.478012, 0.875, 0.23495163)
+helth = 15
+
+[node name="key" parent="." unique_id=1376946695 instance=ExtResource("6_2j4fs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6409287, 0.64800435, 0.36172214)

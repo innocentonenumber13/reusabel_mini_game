@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bkwtrbik4mhfn"]
+
+[ext_resource type="Script" uid="uid://pvf6h3oev54e" path="res://scripts/mini_game/weapon_and_staff/laser.gd" id="1_oru60"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_emgim"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_oru60"]
+material = SubResource("ORMMaterial3D_emgim")
+top_radius = 0.2
+bottom_radius = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_i4pjm"]
+margin = 0.01
+height = 100.0
+radius = 0.05
+
+[node name="laser" type="Node3D" unique_id=1645319815]
+script = ExtResource("1_oru60")
+
+[node name="visual" type="Node3D" parent="." unique_id=1027080027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="visual" unique_id=1168308838]
+transform = Transform3D(0.1, 0, 0, 0, -2.1855694e-06, -0.1, 0, 50, -4.371139e-09, 0, 0, 50)
+mesh = SubResource("CylinderMesh_oru60")
+
+[node name="Area3D" type="Area3D" parent="visual" unique_id=732613989]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="visual/Area3D" unique_id=871161279]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 50)
+shape = SubResource("CylinderShape3D_i4pjm")
+
+[node name="Timer" type="Timer" parent="." unique_id=887764335]
+autostart = true
+
+[node name="Timer2" type="Timer" parent="." unique_id=1932894740]
+autostart = true
+
+[connection signal="body_entered" from="visual/Area3D" to="." method="_on_area_3d_body_entered"]

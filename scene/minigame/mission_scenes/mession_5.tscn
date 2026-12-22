@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c20cx06xmwqv2"]
+
+[ext_resource type="Script" uid="uid://c0of35xr8i85r" path="res://scene/minigame/mission_scenes/mession_5.gd" id="1_44ajh"]
+[ext_resource type="PackedScene" uid="uid://d4lmiojk20qkd" path="res://scene/minigame/enviroment/mini_game.tscn" id="2_wn3cy"]
+[ext_resource type="PackedScene" uid="uid://dy4n1b3dyqii3" path="res://scene/minigame/enemy/circel_enemy.tscn" id="3_xa24j"]
+[ext_resource type="PackedScene" uid="uid://bkwtrbik4mhfn" path="res://scene/minigame/items/laser.tscn" id="4_t1a5g"]
+[ext_resource type="PackedScene" uid="uid://jib6f0uo3ido" path="res://scene/minigame/enemy/bullet_enemy.tscn" id="4_wn3cy"]
+[ext_resource type="PackedScene" uid="uid://3067u4r231ci" path="res://scene/minigame/charecter/mini_game_charecter.tscn" id="6_6uewq"]
+[ext_resource type="PackedScene" uid="uid://cng71gadm0nro" path="res://scene/minigame/items/key.tscn" id="7_cbly4"]
+
+[node name="mession_5" type="Node3D" unique_id=2001944785]
+script = ExtResource("1_44ajh")
+
+[node name="Node3D" parent="." unique_id=942956856 node_paths=PackedStringArray("target_camera") instance=ExtResource("2_wn3cy")]
+target_camera = NodePath("../CharacterBody3D")
+
+[node name="circel_enemy" parent="." unique_id=2087969595 node_paths=PackedStringArray("player") instance=ExtResource("3_xa24j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21043098, 0.875, -7.090612)
+homing_projectile_scene = ExtResource("4_wn3cy")
+player = NodePath("../CharacterBody3D")
+enemy_helth = 50
+
+[node name="laser" parent="circel_enemy" unique_id=1645319815 instance=ExtResource("4_t1a5g")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="laser2" parent="circel_enemy" unique_id=1552632648 instance=ExtResource("4_t1a5g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CharacterBody3D" parent="." unique_id=2070250472 instance=ExtResource("6_6uewq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7394726, 1.1325188, 6.912157)
+
+[node name="key" parent="." unique_id=1376946695 instance=ExtResource("7_cbly4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.049907446, 0.7113479, -7.2243714)

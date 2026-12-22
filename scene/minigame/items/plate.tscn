@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b5xplo4mx1dk3"]
+
+[ext_resource type="Script" uid="uid://bobg4uy2lmypp" path="res://scripts/mini_game/weapon_and_staff/plate.gd" id="1_fiirp"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_y1256"]
+size = Vector3(1, 0.1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g1gx6"]
+size = Vector3(1, 0.3, 1)
+
+[node name="plate" type="Node3D" unique_id=2114392118]
+script = ExtResource("1_fiirp")
+
+[node name="visual" type="Node3D" parent="." unique_id=201008036]
+
+[node name="Area3D" type="Area3D" parent="visual" unique_id=1615594611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.034528255, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="visual/Area3D" unique_id=1650028498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.074938774, 0)
+mesh = SubResource("BoxMesh_y1256")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="visual/Area3D" unique_id=1098451593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23534966, 0)
+shape = SubResource("BoxShape3D_g1gx6")
+
+[connection signal="body_entered" from="visual/Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="visual/Area3D" to="." method="_on_area_3d_body_exited"]

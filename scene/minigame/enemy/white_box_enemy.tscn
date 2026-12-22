@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b3lufnog522ug"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k000u"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_n6qw3"]
+
+[node name="white_box_enemy" type="Node3D" unique_id=1707143391]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1727110002]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=747399793]
+shape = SubResource("BoxShape3D_k000u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=34989720]
+mesh = SubResource("BoxMesh_n6qw3")

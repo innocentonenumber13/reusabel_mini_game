@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://jldqo846rutg"]
+
+[ext_resource type="Script" uid="uid://douru3dt2k24p" path="res://scripts/mini_game/enviroments/key_apearer.gd" id="1_5m0yh"]
+
+[node name="key_apearer" type="Node3D" unique_id=1774198842]
+script = ExtResource("1_5m0yh")

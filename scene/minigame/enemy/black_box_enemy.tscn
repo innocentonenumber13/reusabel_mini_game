@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://d2q0vl0f33b70"]
+
+[ext_resource type="Script" uid="uid://bxsme560tmgxf" path="res://scripts/mini_game/enemy/black_box_enemy.gd" id="1_i4pjm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qob8d"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2xwmm"]
+material = SubResource("StandardMaterial3D_qob8d")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chr4o"]
+
+[node name="black_box_enemy" type="Node3D" unique_id=1290170305]
+script = ExtResource("1_i4pjm")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2081892775 groups=["enemy"]]
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Area3D" unique_id=325134816]
+mesh = SubResource("BoxMesh_2xwmm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1060614341]
+shape = SubResource("BoxShape3D_chr4o")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://yyvyud6rg70x"]
+
+[ext_resource type="PackedScene" uid="uid://d4lmiojk20qkd" path="res://scene/minigame/enviroment/mini_game.tscn" id="1_k6vt5"]
+[ext_resource type="PackedScene" uid="uid://3067u4r231ci" path="res://scene/minigame/charecter/mini_game_charecter.tscn" id="2_5t7n1"]
+[ext_resource type="PackedScene" uid="uid://j7ny10u8smvo" path="res://scene/minigame/enemy/circel_enemy_2.tscn" id="3_b7gvy"]
+[ext_resource type="PackedScene" uid="uid://bkwtrbik4mhfn" path="res://scene/minigame/items/laser.tscn" id="4_5t7n1"]
+
+[node name="enemy_test_scene" type="Node3D" unique_id=63866980]
+
+[node name="Node3D" parent="." unique_id=942956856 node_paths=PackedStringArray("target_camera") instance=ExtResource("1_k6vt5")]
+target_camera = NodePath("../CharacterBody3D")
+
+[node name="CharacterBody3D" parent="." unique_id=2070250472 instance=ExtResource("2_5t7n1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7528256, 1.267142, 6.326358)
+
+[node name="circel_enemy2" parent="." unique_id=967147582 node_paths=PackedStringArray("player") instance=ExtResource("3_b7gvy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0421844, -6.455674)
+player = NodePath("../CharacterBody3D")
+
+[node name="laser" parent="circel_enemy2" unique_id=1645319815 instance=ExtResource("4_5t7n1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46241713, -0.64718264, -0.27839184)

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://blxlqbcsw5br2"]
+
+[ext_resource type="Script" uid="uid://cokpc50a65017" path="res://scripts/mini_game/weapon_and_staff/shild.gd" id="1_s02fd"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2ccej"]
+height = 0.04
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s0pg4"]
+height = 0.06
+
+[node name="shild" type="Node3D" unique_id=2093292180]
+script = ExtResource("1_s02fd")
+
+[node name="visual" type="Node3D" parent="." unique_id=161863724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="visual" unique_id=210772246]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_2ccej")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="visual" unique_id=1624620814]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="visual/StaticBody3D" unique_id=157471850]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_s0pg4")

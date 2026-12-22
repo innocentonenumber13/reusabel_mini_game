@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cydqgc1ni13e8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_a8p3q"]
+font_size = 56
+
+[node name="game_over" type="Node2D" unique_id=350025129]
+
+[node name="Label" type="Label" parent="." unique_id=445211969]
+offset_right = 1153.0
+offset_bottom = 649.0
+text = "game over"
+label_settings = SubResource("LabelSettings_a8p3q")
+horizontal_alignment = 1
+vertical_alignment = 1

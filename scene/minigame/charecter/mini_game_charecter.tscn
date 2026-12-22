@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://3067u4r231ci"]
+
+[ext_resource type="Script" uid="uid://b1aahy2binleh" path="res://scripts/mini_game/player/mini_game_charecter.gd" id="1_a2jgs"]
+[ext_resource type="PackedScene" uid="uid://bjreoic1pl7a8" path="res://scene/minigame/charecter/weapon.tscn" id="1_wxapy"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_a2jgs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wxapy"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=2070250472 node_paths=PackedStringArray("weapon") groups=["gay"]]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_a2jgs")
+weapon = NodePath("WeaponHolder/weapon")
+
+[node name="visual" type="Node3D" parent="." unique_id=1851582179]
+
+[node name="Sprite3D" type="Sprite3D" parent="visual" unique_id=1653959646]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="visual" unique_id=1990507811]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="visual" unique_id=1305752481]
+mesh = SubResource("BoxMesh_a2jgs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1628189407 groups=["gay"]]
+shape = SubResource("BoxShape3D_wxapy")
+
+[node name="WeaponHolder" type="Node3D" parent="." unique_id=1365438944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.8241267)
+
+[node name="weapon" parent="WeaponHolder" unique_id=1752667935 instance=ExtResource("1_wxapy")]
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1640018145]
+
+[node name="deathtimer" type="Timer" parent="." unique_id=1239657446]
+wait_time = 0.1
+
+[node name="main_death_timer" type="Timer" parent="." unique_id=883036894]
+wait_time = 1.0099999999999998

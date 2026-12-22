@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dy4n1b3dyqii3"]
+
+[ext_resource type="Script" uid="uid://bx0awn6rpvaab" path="res://scripts/mini_game/enemy/circel_enemy.gd" id="1_j43xf"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5brlq"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_6d3rl"]
+albedo_color = Color(0.88235295, 0.14509805, 0.16078432, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sa0lu"]
+material = SubResource("ORMMaterial3D_6d3rl")
+
+[node name="circel_enemy" type="Node3D" unique_id=2087969595]
+script = ExtResource("1_j43xf")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=796475393]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=196362479]
+shape = SubResource("SphereShape3D_5brlq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1051003427]
+mesh = SubResource("SphereMesh_sa0lu")
+
+[node name="Timer" type="Timer" parent="." unique_id=1067541046]
+autostart = true
+
+[node name="Timer2" type="Timer" parent="." unique_id=1006248890]
+autostart = true
+
+[node name="Timer3" type="Timer" parent="." unique_id=1836176921]
+autostart = true
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=969243753]
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

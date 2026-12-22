@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cov87fl3g54gd"]
+
+[ext_resource type="Script" uid="uid://bd3p30ufb2jq4" path="res://scripts/mini_game/weapon_and_staff/door.gd" id="1_2htv2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gadi3"]
+size = Vector3(1, 2, 0.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y4itm"]
+size = Vector3(1, 2, 0.15)
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_3um3v"]
+albedo_color = Color(0.29072073, 0.2907207, 0.2907207, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_j43xf"]
+material = SubResource("ORMMaterial3D_3um3v")
+radius = 0.05
+height = 0.1
+
+[node name="door" type="Node3D" unique_id=1917312117]
+script = ExtResource("1_2htv2")
+
+[node name="visual" type="Node3D" parent="." unique_id=2063377866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5070298, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="visual" unique_id=391597725]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="visual/StaticBody3D" unique_id=1905454723]
+mesh = SubResource("BoxMesh_gadi3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="visual/StaticBody3D" unique_id=148669460]
+shape = SubResource("BoxShape3D_y4itm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="visual" unique_id=8939047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27339995, -0.037004113, 0.1453172)
+mesh = SubResource("SphereMesh_j43xf")

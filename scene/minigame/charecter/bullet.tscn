@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://1stsiaasdmcv"]
+
+[ext_resource type="Script" uid="uid://ce3qbdlv30nhi" path="res://scripts/mini_game/player/bullet.gd" id="1_f4jbg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_f4jbg"]
+size = Vector3(0.1, 0.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f4jbg"]
+size = Vector3(0.1, 0.1, 0.2)
+
+[node name="Area3D" type="Area3D" unique_id=1848391382 groups=["gay"]]
+script = ExtResource("1_f4jbg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=267991258]
+mesh = SubResource("BoxMesh_f4jbg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1851560884]
+shape = SubResource("BoxShape3D_f4jbg")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

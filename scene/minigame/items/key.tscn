@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cng71gadm0nro"]
+
+[ext_resource type="Script" uid="uid://baycjlcoa6f6t" path="res://scripts/mini_game/weapon_and_staff/key.gd" id="1_npaah"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_sht71"]
+albedo_color = Color(1, 1, 0.35686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l1fts"]
+material = SubResource("ORMMaterial3D_sht71")
+size = Vector3(0.7, 0.1, 0.1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6gmko"]
+radius = 0.6
+
+[node name="key" type="Node3D" unique_id=1376946695]
+script = ExtResource("1_npaah")
+
+[node name="visual" type="Node3D" parent="." unique_id=1173459767]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="visual" unique_id=339219338]
+mesh = SubResource("BoxMesh_l1fts")
+
+[node name="Area3D" type="Area3D" parent="visual" unique_id=1396636718]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="visual/Area3D" unique_id=1094669798]
+shape = SubResource("SphereShape3D_6gmko")
+
+[connection signal="body_entered" from="visual/Area3D" to="." method="_on_area_3d_body_entered"]

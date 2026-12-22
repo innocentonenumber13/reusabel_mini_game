@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bjreoic1pl7a8"]
+
+[ext_resource type="Script" uid="uid://ufd5syjxstta" path="res://scripts/mini_game/player/weapon.gd" id="1_mq4xs"]
+[ext_resource type="PackedScene" uid="uid://1stsiaasdmcv" path="res://scene/minigame/charecter/bullet.tscn" id="2_qbh1o"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_woxos"]
+size = Vector3(0.25, 0.25, 1)
+
+[node name="weapon" type="Node3D" unique_id=1752667935]
+script = ExtResource("1_mq4xs")
+projectile_scene = ExtResource("2_qbh1o")
+
+[node name="WeaponVisual" type="Node3D" parent="." unique_id=505508270]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WeaponVisual" unique_id=962739212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26586914, 0)
+mesh = SubResource("BoxMesh_woxos")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=207376942]

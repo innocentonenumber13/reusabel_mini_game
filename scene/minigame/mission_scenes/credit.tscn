@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://wg1wadq13878"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bcxv4"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_hxrju"]
+font_size = 32
+
+[node name="credit" type="Node2D" unique_id=1024226783]
+
+[node name="Control" type="Control" parent="." unique_id=2120768491]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1159.0
+offset_bottom = 652.0
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1236942229]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2789908, 0.27899083, 0.27899083, 1)
+
+[node name="Control" type="Control" parent="Control" unique_id=1483877805]
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 256.0
+
+[node name="Label" type="Label" parent="Control/Control" unique_id=1406816860]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "thank for playing my minigame"
+label_settings = SubResource("LabelSettings_bcxv4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Control" unique_id=700022529]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -100.0
+offset_bottom = 199.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "made by innocentonenumber13 with love"
+label_settings = SubResource("LabelSettings_hxrju")
+horizontal_alignment = 1
+vertical_alignment = 1
